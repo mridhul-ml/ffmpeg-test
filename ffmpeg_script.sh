@@ -1,6 +1,6 @@
 #!/bin/bash
 
-input="./test-reports/data"
+input="/home/mridhul/ffmpeglinux/tests/report-overwrite-test5/test-reports/html-report/data"
 
 echo "Processing and replacing videos in $input ..."
 
@@ -10,7 +10,7 @@ for f in "$input"/*.webm; do
     echo "Temporary file: $tempfile"
 
     # Run ffmpeg and capture exit status
-    ffmpeg -y -i "$f" -vf "mpdecimate,setpts=N/FRAME_RATE/TB" -c:v libvpx-vp9 -b:v 1M -c:a libopus "$tempfile"
+    ffmpeg -y -i "$f" -vf "mpdecimate,setpts=N/FRAME_RATE/TB" -c:v libvpx -b:v 1M -an "$tempfile"
     status=$?
 
     # Check exit status and file size
