@@ -10,7 +10,7 @@ for f in "$input"/*.webm; do
     echo "Temporary file: $tempfile"
 
     # Run ffmpeg and capture exit status
-    ffmpeg -y -i "$f" -vf "mpdecimate,setpts=N/FRAME_RATE/TB" -c:v libvpx -b:v 1M -an "$tempfile"
+    ffmpeg -y -i "$f" -vf "mpdecimate=keep=2,setpts=N/FRAME_RATE/TB" -c:v libvpx -b:v 1M -an "$tempfile"
     status=$?
 
     # Check exit status and file size
